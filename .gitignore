@@ -1,0 +1,85 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE / Editor
+.idea/
+.vscode/
+*.iml
+
+# Flutter / Dart
+.dart_tool/
+.packages
+.pub/
+.pub-cache/
+build/
+
+# Flutter生成ファイル
+.flutter-plugins
+.flutter-plugins-dependencies
+.flutter-versions
+
+# Generated
+**/generated_plugin_registrant.dart
+
+# Android
+android/.gradle/
+android/local.properties
+android/app/build/
+android/build/
+
+# Keystore（絶対に含めない）
+android/*.jks
+android/*.keystore
+android/key.properties
+
+# iOS
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/Flutter.framework
+ios/Flutter/Flutter.podspec
+ios/Flutter/Generated.xcconfig
+ios/Flutter/ephemeral/
+
+# Xcode
+ios/Runner.xcworkspace/
+ios/Runner.xcodeproj/project.xcworkspace/
+ios/Runner.xcodeproj/xcuserdata/
+
+# macOS
+macos/Pods/
+macos/Flutter/ephemeral/
+
+# Windows
+windows/flutter/ephemeral/
+
+# Linux
+linux/flutter/ephemeral/
+
+# Web
+web/.dart_tool/
+
+# Logs
+*.log
+
+# Environment
+.env
+.env.*
+*.env
+
+# Codex / AI関連
+.codex/cache/
+.codex/tmp/
+.prompt/
+
+# UI素材（必要に応じて）
+# Figma書き出しは管理する場合はコメントアウト
+# .ui/
+
+# Coverage
+coverage/
+
+# Misc
+*.lock
+
+!pubspec.lock
