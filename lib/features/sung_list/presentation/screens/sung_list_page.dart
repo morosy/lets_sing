@@ -38,6 +38,9 @@ class SungListPage extends ConsumerWidget {
                   },
                   icon: Icons.camera_alt_outlined,
                   height: 180,
+                  axis: Axis.vertical,
+                  iconSize: 54,
+                  spacing: 14,
                 ),
                 const SizedBox(height: 18),
                 PrimaryActionButton(

@@ -46,7 +46,7 @@ class _WishListPageState extends ConsumerState<WishListPage> {
       child: Stack(
         children: <Widget>[
           Padding(
-            padding: const EdgeInsets.fromLTRB(20, 28, 20, 188),
+            padding: const EdgeInsets.fromLTRB(20, 28, 20, 196),
             child: Column(
               children: <Widget>[
                 Text(
@@ -54,21 +54,20 @@ class _WishListPageState extends ConsumerState<WishListPage> {
                   style: Theme.of(context).textTheme.headlineMedium,
                 ),
                 const SizedBox(height: 18),
+                AppSearchField(
+                  hintText: '検索',
+                  controller: _searchController,
+                  onChanged: ref
+                      .read(wishListControllerProvider.notifier)
+                      .updateSearchQuery,
+                ),
+                const SizedBox(height: 12),
                 Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
                   children: <Widget>[
-                    Expanded(
-                      child: AppSearchField(
-                        hintText: '検索',
-                        controller: _searchController,
-                        onChanged: ref
-                            .read(wishListControllerProvider.notifier)
-                            .updateSearchQuery,
-                      ),
-                    ),
-                    const SizedBox(width: 10),
                     AppSortDropdown<WishListSortOption>(
                       value: wishState.sortOption,
-                      width: 134,
+                      width: 188,
                       onChanged: (WishListSortOption? value) {
                         if (value != null) {
                           ref
@@ -162,7 +161,7 @@ class _WishListPageState extends ConsumerState<WishListPage> {
           Positioned(
             left: 24,
             right: 24,
-            bottom: 104,
+            bottom: 122,
             child: PrimaryActionButton(
               label: '曲を追加する',
               onPressed: () async {
@@ -174,12 +173,13 @@ class _WishListPageState extends ConsumerState<WishListPage> {
                 );
               },
               icon: Icons.edit_outlined,
+              height: 64,
             ),
           ),
           if (wishState.showBackToTop)
             Positioned(
               right: 24,
-              bottom: 190,
+              bottom: 202,
               child: FloatingActionButton.small(
                 onPressed: () {
                   _scrollController.animateTo(
