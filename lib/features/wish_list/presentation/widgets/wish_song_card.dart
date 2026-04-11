@@ -35,6 +35,9 @@ class WishSongCard extends StatelessWidget {
                 flex: 5,
                 child: Text(
                   title,
+                  maxLines: 1,
+                  softWrap: false,
+                  overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
@@ -43,6 +46,9 @@ class WishSongCard extends StatelessWidget {
                 flex: 5,
                 child: Text(
                   artist.isEmpty ? '-' : artist,
+                  maxLines: 1,
+                  softWrap: false,
+                  overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.titleLarge,
                 ),

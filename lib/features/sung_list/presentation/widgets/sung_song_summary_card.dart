@@ -33,6 +33,9 @@ class SungSongSummaryCard extends StatelessWidget {
                 flex: 6,
                 child: Text(
                   title,
+                  maxLines: 1,
+                  softWrap: false,
+                  overflow: TextOverflow.ellipsis,
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
               ),
