@@ -40,4 +40,7 @@ flutter run -d emulator-5554 --debug
 
 # 8. エミュレーターを停止
 flutter emulators --stop emulator-5554
+
+# 9. ビルド環境のクリーン
+flutter clean
 ```
