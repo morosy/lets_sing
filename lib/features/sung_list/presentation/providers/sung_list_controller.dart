@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/utils/date_formatter.dart';
 import '../../../../data/repositories/in_memory_sing_result_repository.dart';
+import '../../../../domain/enums/sung_source_type.dart';
 import '../../../../domain/models/sing_result_entry_model.dart';
 import '../../../../domain/repositories/sing_result_repository.dart';
 import '../../domain/sung_list_sort_option.dart';
@@ -45,7 +46,7 @@ final Provider<List<SungSongSummaryModel>> sungSongSummariesProvider =
             return SungSongSummaryModel(
               songId: group.key,
               title: first.song.title,
-              artist: first.song.artist,
+              artist: first.song.artist ?? '',
               singCount: entries.length,
               highScore: highScore,
             );
@@ -93,7 +94,7 @@ final sungSongHistoryProvider =
       ) {
         return SungSongDetailRowModel(
           rank: entry.key + 1,
-          dateLabel: DateFormatter.yyyyMmDd(entry.value.singResult.createdAt),
+          dateLabel: DateFormatter.yyyyMmDd(entry.value.singResult.sungAt),
           score: entry.value.singResult.score,
         );
       }).toList();
@@ -130,13 +131,25 @@ class SungListController extends Notifier<SungListState> {
 
   void addResult({
     required String title,
-    required String artist,
+    String? artist,
     required double score,
+    DateTime? sungAt,
+    SungSourceType sourceType = SungSourceType.manual,
+    String? imagePath,
+    String? rawOcrText,
+    String? selectedSongId,
+    bool createNewSong = false,
   }) {
-    final SingResultEntryModel entry = _repository.add(
+    final SingResultEntryModel entry = _repository.save(
       title: title,
       artist: artist,
       score: score,
+      sungAt: sungAt ?? DateTime.now(),
+      sourceType: sourceType,
+      imagePath: imagePath,
+      rawOcrText: rawOcrText,
+      selectedSongId: selectedSongId,
+      createNewSong: createNewSong,
     );
     state = state.copyWith(
       entries: <SingResultEntryModel>[entry, ...state.entries],

@@ -7,4 +7,10 @@ class DateFormatter {
     final String day = value.day.toString().padLeft(2, '0');
     return '$year/$month/$day';
   }
+
+  static String yyyyMmDdHm(DateTime value) {
+    final String hour = value.hour.toString().padLeft(2, '0');
+    final String minute = value.minute.toString().padLeft(2, '0');
+    return '${yyyyMmDd(value)} $hour:$minute';
+  }
 }

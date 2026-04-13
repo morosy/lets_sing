@@ -136,7 +136,7 @@ class _WishListPageState extends ConsumerState<WishListPage> {
                       final WishSongEntryModel item = items[index];
                       return WishSongCard(
                         title: item.song.title,
-                        artist: item.song.artist,
+                        artist: item.song.artist ?? '',
                         priority: item.wishSong.priority,
                         onTap: () async {
                           await showDialog<void>(

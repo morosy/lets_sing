@@ -3,11 +3,33 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/widgets/app_dialog_shell.dart';
 import '../../../../core/widgets/app_labeled_text_field.dart';
+import '../../../../domain/enums/sung_source_type.dart';
 import '../../domain/sing_result_form_validator.dart';
 import '../providers/sung_list_controller.dart';
 
 class SungManualAddDialog extends ConsumerStatefulWidget {
-  const SungManualAddDialog({super.key});
+  const SungManualAddDialog({
+    super.key,
+    this.dialogTitle = '採点結果を追加',
+    this.submitLabel = '追加',
+    this.initialTitle = '',
+    this.initialArtist = '',
+    this.initialScoreText = '',
+    this.initialSungAt,
+    this.sourceType = SungSourceType.manual,
+    this.imagePath,
+    this.rawOcrText,
+  });
+
+  final String dialogTitle;
+  final String submitLabel;
+  final String initialTitle;
+  final String initialArtist;
+  final String initialScoreText;
+  final DateTime? initialSungAt;
+  final SungSourceType sourceType;
+  final String? imagePath;
+  final String? rawOcrText;
 
   @override
   ConsumerState<SungManualAddDialog> createState() =>
@@ -24,9 +46,9 @@ class _SungManualAddDialogState extends ConsumerState<SungManualAddDialog> {
   @override
   void initState() {
     super.initState();
-    _titleController = TextEditingController();
-    _artistController = TextEditingController();
-    _scoreController = TextEditingController();
+    _titleController = TextEditingController(text: widget.initialTitle);
+    _artistController = TextEditingController(text: widget.initialArtist);
+    _scoreController = TextEditingController(text: widget.initialScoreText);
   }
 
   @override
@@ -40,11 +62,20 @@ class _SungManualAddDialogState extends ConsumerState<SungManualAddDialog> {
   @override
   Widget build(BuildContext context) {
     return AppDialogShell(
-      title: '採点結果を追加',
-      onClose: () => Navigator.of(context).pop(),
+      title: widget.dialogTitle,
+      onClose: () => Navigator.of(context).pop(false),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
+          if (widget.imagePath != null || widget.rawOcrText != null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 14),
+              child: Text(
+                '画像読み込み結果を引き継いで入力できます。',
+                style: Theme.of(context).textTheme.bodySmall,
+                textAlign: TextAlign.center,
+              ),
+            ),
           AppLabeledTextField(
             label: '曲名',
             controller: _titleController,
@@ -63,7 +94,7 @@ class _SungManualAddDialogState extends ConsumerState<SungManualAddDialog> {
             errorText: _scoreError,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
           ),
-          FilledButton(onPressed: _submit, child: const Text('追加')),
+          FilledButton(onPressed: _submit, child: Text(widget.submitLabel)),
         ],
       ),
     );
@@ -89,8 +120,12 @@ class _SungManualAddDialogState extends ConsumerState<SungManualAddDialog> {
           title: _titleController.text,
           artist: _artistController.text,
           score: double.parse(_scoreController.text),
+          sungAt: widget.initialSungAt,
+          sourceType: widget.sourceType,
+          imagePath: widget.imagePath,
+          rawOcrText: widget.rawOcrText,
         );
     ref.read(sungListControllerProvider.notifier).showSheet();
-    Navigator.of(context).pop();
+    Navigator.of(context).pop(true);
   }
 }

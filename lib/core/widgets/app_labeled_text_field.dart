@@ -8,6 +8,7 @@ class AppLabeledTextField extends StatelessWidget {
     required this.hintText,
     this.errorText,
     this.keyboardType,
+    this.onChanged,
   });
 
   final String label;
@@ -15,6 +16,7 @@ class AppLabeledTextField extends StatelessWidget {
   final String hintText;
   final String? errorText;
   final TextInputType? keyboardType;
+  final ValueChanged<String>? onChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -28,6 +30,7 @@ class AppLabeledTextField extends StatelessWidget {
         TextField(
           controller: controller,
           keyboardType: keyboardType,
+          onChanged: onChanged,
           decoration: InputDecoration(hintText: hintText, errorText: errorText),
         ),
         const SizedBox(height: 20),
