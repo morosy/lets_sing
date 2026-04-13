@@ -1,3 +1,4 @@
+import '../../core/utils/song_text_normalizer.dart';
 import '../../domain/models/song_model.dart';
 import '../../domain/models/wish_song_entry_model.dart';
 import '../../domain/models/wish_song_model.dart';
@@ -24,11 +25,20 @@ class InMemoryWishSongRepository implements WishSongRepository {
     required String artist,
     required int priority,
   }) {
-    final String token = DateTime.now().microsecondsSinceEpoch.toString();
+    final DateTime now = DateTime.now();
+    final String token = now.microsecondsSinceEpoch.toString();
     final String songId = 'song_$token';
     final String wishId = 'wish_$token';
     final WishSongEntryModel entry = WishSongEntryModel(
-      song: SongModel(id: songId, title: title.trim(), artist: artist.trim()),
+      song: SongModel(
+        id: songId,
+        title: title.trim(),
+        artist: _nullableTrim(artist),
+        normalizedTitle: SongTextNormalizer.normalizeForComparison(title),
+        normalizedArtist: SongTextNormalizer.normalizeForComparison(artist),
+        createdAt: now,
+        updatedAt: now,
+      ),
       wishSong: WishSongModel(id: wishId, songId: songId, priority: priority),
     );
     _entries = <WishSongEntryModel>[entry, ..._entries];
@@ -46,7 +56,13 @@ class InMemoryWishSongRepository implements WishSongRepository {
       (WishSongEntryModel entry) => entry.wishSong.id == wishSongId,
     );
     final WishSongEntryModel updated = WishSongEntryModel(
-      song: current.song.copyWith(title: title.trim(), artist: artist.trim()),
+      song: current.song.copyWith(
+        title: title.trim(),
+        artist: _nullableTrim(artist),
+        normalizedTitle: SongTextNormalizer.normalizeForComparison(title),
+        normalizedArtist: SongTextNormalizer.normalizeForComparison(artist),
+        updatedAt: DateTime.now(),
+      ),
       wishSong: current.wishSong.copyWith(priority: priority),
     );
 
@@ -71,15 +87,32 @@ class InMemoryWishSongRepository implements WishSongRepository {
     required String artist,
     required int priority,
   }) {
+    final DateTime now = DateTime.now();
     final String songId = 'song_${title.hashCode}_${artist.hashCode}'
         .replaceAll('-', '_');
     return WishSongEntryModel(
-      song: SongModel(id: songId, title: title, artist: artist),
+      song: SongModel(
+        id: songId,
+        title: title,
+        artist: artist,
+        normalizedTitle: SongTextNormalizer.normalizeForComparison(title),
+        normalizedArtist: SongTextNormalizer.normalizeForComparison(artist),
+        createdAt: now,
+        updatedAt: now,
+      ),
       wishSong: WishSongModel(
         id: 'wish_$songId',
         songId: songId,
         priority: priority,
       ),
     );
+  }
+
+  String? _nullableTrim(String value) {
+    final String trimmed = value.trim();
+    if (trimmed.isEmpty) {
+      return null;
+    }
+    return trimmed;
   }
 }

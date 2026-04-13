@@ -26,7 +26,7 @@ final Provider<List<WishSongEntryModel>> filteredWishSongsProvider =
           return true;
         }
         return entry.song.title.toLowerCase().contains(query) ||
-            entry.song.artist.toLowerCase().contains(query);
+            (entry.song.artist ?? '').toLowerCase().contains(query);
       }).toList();
 
       entries.sort((WishSongEntryModel left, WishSongEntryModel right) {
@@ -34,8 +34,8 @@ final Provider<List<WishSongEntryModel>> filteredWishSongsProvider =
           WishListSortOption.title => left.song.title.compareTo(
             right.song.title,
           ),
-          WishListSortOption.artist => left.song.artist.compareTo(
-            right.song.artist,
+          WishListSortOption.artist => (left.song.artist ?? '').compareTo(
+            right.song.artist ?? '',
           ),
           WishListSortOption.priority => left.wishSong.priority.compareTo(
             right.wishSong.priority,

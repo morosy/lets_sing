@@ -6,4 +6,14 @@ class SingResultEntryModel {
 
   final SongModel song;
   final SingResultModel singResult;
+
+  SingResultEntryModel copyWith({
+    SongModel? song,
+    SingResultModel? singResult,
+  }) {
+    return SingResultEntryModel(
+      song: song ?? this.song,
+      singResult: singResult ?? this.singResult,
+    );
+  }
 }
